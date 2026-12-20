@@ -1,0 +1,335 @@
+```html
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Selamat Ulang Tahun ke-18, Vallencia! 🍓</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Fredoka (bulat & lucu) dan Quicksand (lembut & rapi) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        display: ['Fredoka', 'sans-serif'],
+                        body: ['Quicksand', 'sans-serif'],
+                    },
+                    colors: {
+                        cream: '#FFF9F0',
+                        pastelPink: '#FFE4E6',
+                        softPink: '#FECDD3',
+                        berryRed: '#F43F5E',
+                        berryDark: '#E11D48',
+                        leafGreen: '#4ADE80',
+                        leafDark: '#16A34A',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            font-family: 'Quicksand', sans-serif;
+            background-color: #FFF9F0;
+            background-image: 
+                radial-gradient(#FECDD3 1.5px, transparent 1.5px),
+                radial-gradient(#FFE4E6 1.5px, #FFF9F0 1.5px);
+            background-size: 32px 32px;
+            background-position: 0 0, 16px 16px;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, .font-display {
+            font-family: 'Fredoka', sans-serif;
+        }
+
+        /* Animasi goyang lucu untuk amplop / kado */
+        @keyframes gentleWiggle {
+            0%, 100% { transform: rotate(-2deg) scale(1); }
+            50% { transform: rotate(2deg) scale(1.03); }
+        }
+        .wiggle-hover:hover, .wiggle-active {
+            animation: gentleWiggle 0.6s ease-in-out infinite;
+        }
+
+        /* Animasi melayang pelan */
+        @keyframes floatSlow {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+        .animate-float {
+            animation: floatSlow 3.5s ease-in-out infinite;
+        }
+
+        /* Animasi api lilin */
+        @keyframes flicker {
+            0%, 100% { transform: scale(1) rotate(-2deg); opacity: 1; }
+            25% { transform: scale(1.08, 0.95) rotate(2deg); opacity: 0.95; }
+            50% { transform: scale(0.95, 1.05) rotate(-1deg); opacity: 1; }
+            75% { transform: scale(1.05, 0.92) rotate(1deg); opacity: 0.9; }
+        }
+        .candle-flame {
+            transform-origin: center bottom;
+            animation: flicker 0.45s ease-in-out infinite;
+        }
+
+        /* Animasi asap saat lilin padam */
+        @keyframes smokeRise {
+            0% { transform: translateY(0) scale(0.5); opacity: 0.9; }
+            100% { transform: translateY(-45px) scale(1.8); opacity: 0; }
+        }
+        .smoke-puff {
+            animation: smokeRise 1.6s ease-out forwards;
+        }
+
+        /* Animasi muncul kartu utama */
+        @keyframes popIn {
+            0% { opacity: 0; transform: scale(0.85) translateY(25px); }
+            100% { opacity: 1; transform: scale(1) translateY(0); }
+        }
+        .animate-pop-in {
+            animation: popIn 0.7s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+        }
+
+        /* Animasi tombol musik saat aktif */
+        @keyframes musicSpin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        .spin-slow {
+            animation: musicSpin 4s linear infinite;
+        }
+
+        /* Efek kartu flip / reveal */
+        .secret-card {
+            transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.3s ease;
+        }
+        .secret-card:hover {
+            transform: translateY(-4px) scale(1.02);
+        }
+    </style>
+</head>
+<body class="min-h-screen text-rose-900 selection:bg-pink-200 selection:text-rose-900 relative">
+
+    <!-- Canvas untuk animasi konfeti stroberi & sparkle -->
+    <canvas id="confetti-canvas" class="fixed inset-0 pointer-events-none z-50 w-full h-full"></canvas>
+
+    <!-- Dekorasi melayang di latar belakang -->
+    <div class="fixed inset-0 pointer-events-none overflow-hidden z-0 opacity-40">
+        <div class="absolute top-10 left-6 text-4xl animate-float" style="animation-delay: 0s;">🍓</div>
+        <div class="absolute top-28 right-8 text-3xl animate-float" style="animation-delay: 1s;">✨</div>
+        <div class="absolute bottom-24 left-10 text-3xl animate-float" style="animation-delay: 0.5s;">🌸</div>
+        <div class="absolute bottom-14 right-12 text-4xl animate-float" style="animation-delay: 1.5s;">🍓</div>
+        <div class="absolute top-1/2 left-4 text-2xl animate-float" style="animation-delay: 2s;">🎀</div>
+        <div class="absolute top-2/3 right-6 text-2xl animate-float" style="animation-delay: 1.2s;">💗</div>
+    </div>
+
+    <!-- Tombol Pemutar Musik Mini (Pojok Kanan Atas) -->
+    <div class="fixed top-4 right-4 z-40">
+        <button id="music-btn" onclick="toggleMusic()" class="flex items-center gap-2 bg-white/90 backdrop-blur-md border-2 border-pink-300 shadow-lg hover:shadow-xl text-rose-600 px-3.5 py-2 rounded-full transition-all active:scale-95 cursor-pointer" title="Putar/Hentikan Musik">
+            <span id="music-icon" class="text-xl inline-block">🍓</span>
+            <span id="music-label" class="font-display font-semibold text-sm hidden sm:inline">Putar Lagu</span>
+            <span id="music-status" class="text-xs bg-pink-100 text-rose-500 px-2 py-0.5 rounded-full font-bold">OFF</span>
+        </button>
+    </div>
+
+    <!-- Kontainer Utama -->
+    <main class="relative z-10 min-h-screen flex flex-col items-center justify-center p-4 sm:p-6 md:p-10">
+
+        <!-- ================= 1. HALAMAN PEMBUKA (KOTAK KADO STROBERI) ================= -->
+        <section id="opening-screen" class="w-full max-w-md flex flex-col items-center text-center">
+            <div class="bg-white/85 backdrop-blur-sm border-4 border-pink-200 rounded-[2.5rem] p-8 sm:p-10 shadow-xl w-full flex flex-col items-center">
+                <span class="inline-block bg-pastelPink text-berryDark font-display font-semibold text-xs sm:text-sm px-4 py-1.5 rounded-full mb-4 tracking-wide uppercase">
+                    💌 Ada Surat Spesial Untukmu
+                </span>
+                
+                <h1 class="text-2xl sm:text-3xl font-display font-bold text-rose-800 mb-2">
+                    Hai, Vallencia! 🍓
+                </h1>
+                <p class="text-rose-600/90 text-sm sm:text-base mb-8 font-medium">
+                    Ada kotak kado manis yang sudah nunggu buat dibuka nih. Coba ketuk atau klik tombol di bawah!
+                </p>
+
+                <!-- Ilustrasi SVG Kotak Kado Stroberi -->
+                <div id="gift-box" onclick="openSurprise()" class="wiggle-hover cursor-pointer mb-8 transition-transform select-none relative">
+                    <svg class="w-44 h-44 sm:w-52 sm:h-52 drop-shadow-lg" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <!-- Bayangan bawah -->
+                        <ellipse cx="100" cy="176" rx="58" ry="12" fill="#FECDD3" opacity="0.7"/>
+                        <!-- Badan kotak kado -->
+                        <rect x="42" y="92" width="116" height="80" rx="16" fill="#FFE4E6" stroke="#FB7185" stroke-width="5"/>
+                        <!-- Pita vertikal kotak -->
+                        <rect x="88" y="92" width="24" height="80" fill="#F43F5E"/>
+                        <!-- Pola stroberi kecil di kotak -->
+                        <circle cx="64" cy="122" r="7" fill="#FB7185"/>
+                        <path d="M61 115 L64 111 L67 115 Z" fill="#4ADE80"/>
+                        <circle cx="136" cy="145" r="7" fill="#FB7185"/>
+                        <path d="M133 138 L136 134 L139 138 Z" fill="#4ADE80"/>
+                        <!-- Tutup kotak -->
+                        <rect x="34" y="68" width="132" height="28" rx="10" fill="#FECDD3" stroke="#FB7185" stroke-width="5"/>
+                        <rect x="88" y="68" width="24" height="28" fill="#E11D48"/>
+                        <!-- Pita atas / bow -->
+                        <path d="M100 68 C70 30, 35 45, 62 68 Z" fill="#F43F5E" stroke="#E11D48" stroke-width="3"/>
+                        <path d="M100 68 C130 30, 165 45, 138 68 Z" fill="#F43F5E" stroke="#E11D48" stroke-width="3"/>
+                        <circle cx="100" cy="66" r="10" fill="#FB7185" stroke="#E11D48" stroke-width="3"/>
+                        <!-- Stroberi mini di atas pita -->
+                        <path d="M100 32 C91 32, 87 42, 93 52 C97 58, 103 58, 107 52 C113 42, 109 32, 100 32 Z" fill="#F43F5E"/>
+                        <path d="M92 34 Q100 28 108 34 L100 40 Z" fill="#4ADE80"/>
+                        <circle cx="96" cy="43" r="1.3" fill="#FFF9F0"/>
+                        <circle cx="104" cy="43" r="1.3" fill="#FFF9F0"/>
+                        <circle cx="100" cy="49" r="1.3" fill="#FFF9F0"/>
+                        <!-- Sparkle -->
+                        <path d="M28 52 L31 44 L34 52 L42 55 L34 58 L31 66 L28 58 L20 55 Z" fill="#FBBF24"/>
+                        <path d="M168 42 L170 36 L172 42 L178 44 L172 46 L170 52 L168 46 L162 44 Z" fill="#FBBF24"/>
+                    </svg>
+                </div>
+
+                <!-- Tombol Buka Kejutan -->
+                <button onclick="openSurprise()" class="w-full sm:w-auto bg-gradient-to-r from-berryRed to-rose-400 hover:from-berryDark hover:to-berryRed text-white font-display font-bold text-lg px-8 py-3.5 rounded-full shadow-lg shadow-rose-200 hover:shadow-rose-300 transform transition hover:-translate-y-1 active:scale-95 cursor-pointer flex items-center justify-center gap-2">
+                    <span>Buka Kejutan!</span>
+                    <span>🎉</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- ================= 2. KARTU UCAPAN UTAMA ================= -->
+        <section id="main-card" class="hidden w-full max-w-2xl flex-col gap-6 pb-10">
+            
+            <!-- Header Kartu Ucapan -->
+            <div class="animate-pop-in bg-white/90 backdrop-blur-md border-4 border-pink-200 rounded-[2.5rem] p-6 sm:p-10 shadow-xl text-center relative overflow-hidden">
+                <!-- Pita hiasan sudut atas -->
+                <div class="flex justify-center gap-2 text-2xl mb-3">
+                    <span>🍓</span><span>✨</span><span>🎂</span><span>✨</span><span>🍓</span>
+                </div>
+                
+                <div class="inline-block bg-pink-100 text-berryDark font-display font-bold text-xs sm:text-sm px-4 py-1 rounded-full mb-3">
+                    EDISI SPESIAL KELAHIRAN 2008 🎀
+                </div>
+
+                <h1 class="text-3xl sm:text-4xl md:text-5xl font-display font-bold text-rose-800 leading-tight mb-4">
+                    Selamat Ulang Tahun ke-18, <span class="text-berryRed">Vallencia!</span>
+                </h1>
+
+                <p class="text-rose-700/90 text-base sm:text-lg leading-relaxed max-w-lg mx-auto font-medium">
+                    Yeyyy, akhirnya resmi <strong>18 tahun</strong> juga! 🥳 Selamat menyambut babak baru yang seru. Semoga di umur 18 ini, hari-hari Vallencia selalu semanis stroberi matang, penuh tawa, selalu sehat, dan semua cita-citanya dilancarkan. Jangan lupa tetap jadi orang yang asik dan ceria ya!
+                </p>
+            </div>
+
+            <!-- 3. Kue Ulang Tahun Stroberi Interaktif -->
+            <div class="animate-pop-in bg-white/90 backdrop-blur-md border-4 border-pink-200 rounded-[2.5rem] p-6 sm:p-8 shadow-xl text-center" style="animation-delay: 0.15s;">
+                <h2 class="text-xl sm:text-2xl font-display font-bold text-rose-800 mb-1">
+                    Tiup Lilinnya Dulu Yuk! 🕯️
+                </h2>
+                <p id="cake-instruction" class="text-rose-500 text-sm sm:text-base font-medium mb-4">
+                    Ketuk lilin di atas kue stroberi untuk meniupnya~
+                </p>
+
+                <!-- Area Kue SVG Interaktif -->
+                <div class="flex justify-center my-2">
+                    <div id="cake-container" onclick="blowCandle()" class="cursor-pointer select-none transform transition hover:scale-105 active:scale-95 relative" title="Ketuk untuk meniup lilin!">
+                        <svg class="w-56 h-56 sm:w-64 sm:h-64 drop-shadow-md" viewBox="0 0 240 240" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <!-- Piring kue -->
+                            <ellipse cx="120" cy="206" rx="98" ry="18" fill="#FFE4E6" stroke="#FECDD3" stroke-width="4"/>
+                            <ellipse cx="120" cy="202" rx="86" ry="13" fill="#FFFFFF"/>
+
+                            <!-- Lapisan bawah kue -->
+                            <rect x="44" y="146" width="152" height="52" rx="18" fill="#FECDD3" stroke="#FB7185" stroke-width="4"/>
+                            <!-- Krim tengah -->
+                            <path d="M44 166 Q62 178 82 166 T120 166 T158 166 T196 166" stroke="#FFFFFF" stroke-width="9" stroke-linecap="round"/>
+
+                            <!-- Lapisan atas kue -->
+                            <rect x="58" y="106" width="124" height="46" rx="14" fill="#FFF1F2" stroke="#FB7185" stroke-width="4"/>
+                            <!-- Lelehan krim stroberi di atas -->
+                            <path d="M58 118 Q70 134 86 122 Q100 138 120 124 Q140 138 154 122 Q170 134 182 118 L182 108 Q182 98 170 98 L70 98 Q58 98 58 108 Z" fill="#FDA4AF"/>
+
+                            <!-- Stroberi dekorasi di atas kue -->
+                            <g transform="translate(72, 86)">
+                                <path d="M12 0 C3 0, 0 10, 5 18 C9 24, 15 24, 19 18 C24 10, 21 0, 12 0 Z" fill="#F43F5E"/>
+                                <path d="M5 2 Q12 -3 19 2 L12 8 Z" fill="#4ADE80"/>
+                                <circle cx="9" cy="10" r="1.2" fill="#FFF9F0"/>
+                                <circle cx="15" cy="11" r="1.2" fill="#FFF9F0"/>
+                            </g>
+                            <g transform="translate(144, 86)">
+                                <path d="M12 0 C3 0, 0 10, 5 18 C9 24, 15 24, 19 18 C24 10, 21 0, 12 0 Z" fill="#F43F5E"/>
+                                <path d="M5 2 Q12 -3 19 2 L12 8 Z" fill="#4ADE80"/>
+                                <circle cx="9" cy="10" r="1.2" fill="#FFF9F0"/>
+                                <circle cx="15" cy="11" r="1.2" fill="#FFF9F0"/>
+                            </g>
+
+                            <!-- Sprinkles warna-warni -->
+                            <rect x="78" y="138" width="10" height="4" rx="2" transform="rotate(-15 78 138)" fill="#FBBF24"/>
+                            <rect x="150" y="134" width="10" height="4" rx="2" transform="rotate(20 150 134)" fill="#4ADE80"/>
+                            <rect x="115" y="140" width="10" height="4" rx="2" transform="rotate(-5 115 140)" fill="#F43F5E"/>
+
+                            <!-- Lilin Ulang Tahun -->
+                            <rect x="111" y="54" width="18" height="48" rx="6" fill="#FFFFFF" stroke="#FB7185" stroke-width="3"/>
+                            <!-- Garis spiral lilin -->
+                            <path d="M111 66 L129 74 M111 80 L129 88" stroke="#F43F5E" stroke-width="4" stroke-linecap="round"/>
+                            <!-- Sumbu lilin -->
+                            <line x1="120" y1="54" x2="120" y2="44" stroke="#78350F" stroke-width="3" stroke-linecap="round"/>
+
+                            <!-- Api Lilin (Bisa Padam) -->
+                            <g id="candle-flame" class="candle-flame">
+                                <path d="M120 18 C108 32, 108 44, 120 46 C132 44, 132 32, 120 18 Z" fill="#FBBF24"/>
+                                <path d="M120 26 C114 34, 114 42, 120 44 C126 42, 126 34, 120 26 Z" fill="#FEF08A"/>
+                            </g>
+
+                            <!-- Asap Lucu (Muncul saat padam) -->
+                            <g id="candle-smoke" class="hidden">
+                                <circle cx="120" cy="40" r="6" fill="#E5E7EB" class="smoke-puff"/>
+                                <circle cx="114" cy="34" r="5" fill="#F3F4F6" class="smoke-puff" style="animation-delay: 0.2s;"/>
+                                <circle cx="126" cy="32" r="4" fill="#E5E7EB" class="smoke-puff" style="animation-delay: 0.4s;"/>
+                            </g>
+                        </svg>
+                    </div>
+                </div>
+
+                <!-- Pesan setelah lilin padam -->
+                <div id="wish-message" class="hidden mt-2 bg-pastelPink/70 border-2 border-pink-300 rounded-2xl p-4 text-rose-800 animate-pop-in">
+                    <p class="font-display font-bold text-lg sm:text-xl text-berryDark">
+                        Make a wish! ✨
+                    </p>
+                    <p class="text-sm sm:text-base mt-1 font-medium">
+                        Semoga semua harapanmu di usia 18 tahun ini terkabul satu per satu ya, Vallencia!
+                    </p>
+                    <button onclick="relightCandle()" class="mt-3 text-xs font-display font-semibold bg-white text-berryRed border border-pink-300 px-3 py-1 rounded-full hover:bg-pink-50 transition cursor-pointer">
+                        Nyalakan lagi lilinnya 🔥
+                    </button>
+                </div>
+            </div>
+
+            <!-- 5. Kartu-Kartu Pesan Rahasia Stroberi -->
+            <div class="animate-pop-in bg-white/90 backdrop-blur-md border-4 border-pink-200 rounded-[2.5rem] p-6 sm:p-8 shadow-xl" style="animation-delay: 0.3s;">
+                <div class="text-center mb-6">
+                    <span class="text-2xl">💌</span>
+                    <h2 class="text-xl sm:text-2xl font-display font-bold text-rose-800">
+                        Pesan Rahasia Untukmu
+                    </h2>
+                    <p class="text-rose-500 text-sm sm:text-base font-medium">
+                        Klik kartu-kartu stroberi di bawah ini untuk membuka pesan manisnya!
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <!-- Kartu 1 -->
+                    <button onclick="revealCard(this)" data-revealed="false" class="secret-card text-left bg-pastelPink/60 hover:bg-pastelPink border-2 border-pink-300 rounded-2xl p-5 cursor-pointer shadow-sm w-full min-h-[115px] flex flex-col justify-center">
+                        <div class="card-front flex items-center justify-center gap-2 text-berryDark font-display font-bold text-base">
+                            <span>🍓</span> <span>Pesan Rahasia #1</span>
+                        </div>
+                        <div class="card-back hidden">
+                            <span class="text-xs font-display font-bold text-berryRed uppercase tracking-wider">Resmi 18 Tahun!</span>
+                            <p class="text-sm text-rose-800 font-medium mt-1">
+                                Selamat datang di klub umur 18! Semoga makin bijak, makin keren, dan tetap santai menghadapi tugas atau kesibukan baru.
+                            </p>
+                        </div>
+                    </button>
+
+                    <!-- Kartu 2 -->
+                    <button onclick="revealCard(this)" data-revealed="false" class="secret-card text-left bg-pastelPink/60 hover:bg-pastelPink border-2 border-pink-300 rounded-2xl p-5 cursor-pointer shadow-sm w-full min-h-[115px] flex flex-col justify-center">
+                        <div class="card-front
